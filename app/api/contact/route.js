@@ -31,7 +31,7 @@ export async function POST(request) {
     await resend.emails.send({
       from: `Tess Core <${from}>`,
       to: [to],
-      reply_to: email,
+      replyTo: email,
       subject: `New inquiry from ${name}${brand ? ` (${brand})` : ""}`,
       text: `Name: ${name}\nEmail: ${email}\nBrand: ${brand || "—"}\nMarketplace: ${marketplace || "—"}\n\n${message}`,
       html: `

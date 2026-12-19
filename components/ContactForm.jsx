@@ -16,7 +16,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) throw new Error(await res.text());
       e.currentTarget.reset();
       setStatus("sent");
     } catch {
