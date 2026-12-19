@@ -8,16 +8,16 @@ export default function ContactForm() {
   async function onSubmit(e) {
     e.preventDefault();
     setStatus("sending");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
     try {
-      // TODO: create app/api/contact/route.js (or point this at Formspree, Resend, etc.)
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(await res.text());
-      e.currentTarget.reset();
+      form.reset();
       setStatus("sent");
     } catch {
       setStatus("error");
