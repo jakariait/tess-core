@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-surface font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  p, li { @apply leading-relaxed; }
+  main a:not(.btn):not(.ghost) { @apply text-brand hover:text-brand-dark; }
+  label { @apply text-sm font-semibold; }
+  input:not([type="checkbox"]), select, textarea {
+    @apply rounded-lg border border-slate-300 bg-white px-3 py-[11px] font-[inherit];
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1160px] px-8; }
+  .btn {
+    @apply inline-block rounded-lg bg-brand px-[22px] py-[13px] font-semibold text-white no-underline transition-colors hover:bg-brand-dark hover:text-white;
+  }
+  .ghost {
+    @apply inline-block rounded-lg border border-ink px-[22px] py-3 font-semibold text-ink no-underline;
+  }
+  .card { @apply rounded-xl border border-line bg-white p-6; }
+  .bullets { @apply flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-muted; }
+  .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.08em] text-brand; }
+}
